@@ -1,0 +1,55 @@
+--- a/tools/wayne-early-probe.c
++++ b/tools/wayne-early-probe.c
+@@ -412,6 +412,18 @@
+     umount2(debug, 0);
+ }
+ 
++static bool map_lab_vendor(void)
++{
++    if (!node_from_sysfs("/sys/class/block/vdc/dev", "/dev/wayne-lab-vendor", S_IFBLK))
++        return false;
++    int fd = open("/dev/wayne-lab-vendor", O_RDONLY | O_CLOEXEC);
++    if (fd < 0)
++        return false;
++    bool ok = map_loop(9, fd, true);
++    close(fd);
++    return ok;
++}
++
+ static bool map_lab_data(void)
+ {
+     if (!node_from_sysfs("/sys/class/block/vdb/dev", "/dev/wayne-lab-data", S_IFBLK))
+@@ -436,6 +448,20 @@
+     return mapped;
+ }
+ 
++static bool map_trial_metadata(void)
++{
++    int fd = open("/trial-metadata.ext4", O_RDWR | O_CLOEXEC | O_NOFOLLOW);
++    if (fd < 0)
++        return false;
++    struct stat st;
++    bool ok = !fstat(fd, &st) && S_ISREG(st.st_mode) &&
++              st.st_size == 32 * 1024 * 1024 && map_loop(12, fd, false);
++    close(fd);
++    if (ok)
++        report("WAYNE_TRIAL_METADATA_READY block=loop12 bytes=33554432");
++    return ok;
++}
++
+ static void start_android(bool lab, bool lab_data)
+ {
+     const char *prefix = lab ? "vd" : "mmcblk";
+@@ -448,9 +474,9 @@
+             sleep(1);
+     }
+     if (!mounted || (!lab && !protect_emmc()) ||
+-        !map_trial_file("/trial-images/.wayne-a15-test-16826813/system.img", 8, 1899589632) ||
+-        !map_trial_file("/trial-images/.wayne-a15-test-16826813/vendor.img", 9, 2147999744) ||
+-        !(lab_data ? map_lab_data() : map_volatile_data()) || !map_volatile_persistent_block()) {
++        !map_trial_file("/trial-images/.wayne-a16-test-16826813/system.img", 8, 1889701888) ||
++        !lab_data || !map_lab_vendor() ||
++        !(lab_data ? map_lab_data() : map_volatile_data()) || !map_volatile_persistent_block() || !map_trial_metadata()) {
+         report("WAYNE_ANDROID_STORAGE_FAILED errno=%d", errno);
+         restart();
+     }

@@ -1,0 +1,4 @@
+# First-stage entries for the legacy Wayne partition layout.
+# Use GPT partition names from Android's block-device discovery.
+/dev/block/by-name/system /system ext4 ro,noload wait,first_stage_mount
+/dev/block/by-name/vendor /vendor ext4 ro,noload wait,first_stage_mount

@@ -1,0 +1,10 @@
+drivers/dma-buf/heaps/system_heap.ko
+drivers/clk/qcom/mmcc-sdm660.ko
+drivers/clk/qcom/gpucc-sdm660.ko
+drivers/gpu/drm/drm_exec.ko
+drivers/gpu/drm/scheduler/gpu-sched.ko
+drivers/gpu/drm/display/drm_dp_aux_bus.ko
+drivers/gpu/drm/tiny/simpledrm.ko
+drivers/soc/qcom/mdt_loader.ko
+vendor-msm/msm.ko
+drivers/thermal/qcom/qcom_tsens.ko

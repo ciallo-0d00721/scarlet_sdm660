@@ -1,0 +1,14 @@
+# Read-only Android boot evidence written to the volatile kernel pmsg buffer.
+on post-fs-data
+    write /dev/kmsg "<5>WAYNE_TRIAL_ART_CONFIG growth=${dalvik.vm.heapgrowthlimit:-unset} max=${dalvik.vm.heapsize:-unset}"
+    start wayne-trial-status
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "<5>WAYNE_TRIAL_BOOT_COMPLETED"
+
+service wayne-trial-status /system/bin/sh /vendor/etc/wayne-trial-status.sh
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot

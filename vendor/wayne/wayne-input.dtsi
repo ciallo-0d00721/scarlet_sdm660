@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <dt-bindings/gpio/gpio.h>
+
+/* Wiring and rail measured on Wayne; see input/README.md for provenance. */
+&rpm_requests {
+	regulators-1 {
+		vreg_l11a_1p8: l11 {
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <250>;
+		};
+	};
+};
+
+&blsp_i2c1 {
+	status = "okay";
+
+	touchscreen@62 {
+		compatible = "novatek,nt36xxx";
+		reg = <0x62>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <67 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&tlmm 66 GPIO_ACTIVE_LOW>;
+		vcc-supply = <&vreg_l11a_1p8>;
+
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&ts_active>;
+		pinctrl-1 = <&ts_sleep>;
+
+		touchscreen-size-x = <1080>;
+		touchscreen-size-y = <2160>;
+		novatek,max-fingers = <10>;
+	};
+};
+
+&tlmm {
+	ts_active: ts-active-state {
+		pins = "gpio66", "gpio67";
+		function = "gpio";
+		drive-strength = <16>;
+		bias-pull-up;
+	};
+
+	ts_sleep: ts-sleep-state {
+		pins = "gpio66", "gpio67";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+};

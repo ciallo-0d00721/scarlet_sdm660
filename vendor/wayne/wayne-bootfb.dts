@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "wayne-early.dts"
+
+/ {
+	chosen {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		/* LK scanout address, size and stride from Wayne trial 80. */
+		framebuffer@9d400000 {
+			compatible = "simple-framebuffer";
+			reg = <0 0x9d400000 0 (1080 * 2160 * 4)>;
+			width = <1080>;
+			height = <2160>;
+			stride = <4320>;
+			format = "a8r8g8b8";
+			display = <&mdss>;
+			power-domains = <&mmcc MDSS_GDSC>;
+			clocks = <&mmcc MDSS_AHB_CLK>, <&mmcc MDSS_AXI_CLK>,
+				 <&mmcc MDSS_MDP_CLK>, <&mmcc MDSS_VSYNC_CLK>,
+				 <&mmcc MDSS_BYTE0_CLK>, <&mmcc MDSS_BYTE0_INTF_CLK>,
+				 <&mmcc MDSS_PCLK0_CLK>, <&mmcc MDSS_ESC0_CLK>,
+				 <&mmcc MNOC_AHB_CLK>, <&mmcc BIMC_SMMU_AHB_CLK>,
+				 <&mmcc BIMC_SMMU_AXI_CLK>, <&gcc GCC_MMSS_SYS_NOC_AXI_CLK>;
+		};
+	};
+};

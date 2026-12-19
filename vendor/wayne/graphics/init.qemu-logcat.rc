@@ -1,0 +1,21 @@
+# Installed only in the QEMU vendor image. Logs are kept in the lab data disk.
+service wayne-qemu-logcat /system/bin/sh -c "exec /system/bin/logcat -b main -b system -b crash -v threadtime -f /data/local/tmp/wayne-runtime.log -r 16384 -n 1 '*:W' AndroidRuntime:V Zygote:V SystemServer:V SystemServerTiming:V SystemServiceManager:V Watchdog:I ActivityManager:I BootAnimation:I WayneNativeHWC:V SurfaceFlinger:V libEGL:V EGL-MAIN:V GateKeeper:V hwservicemanager:V"
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+service wayne-qemu-status /system/bin/sh /vendor/etc/wayne-trial-status.sh lab
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on late-fs
+    # Read the log buffers before post-fs-data can block waiting for Keystore.
+    start wayne-qemu-logcat
+
+on post-fs-data
+    start wayne-qemu-status

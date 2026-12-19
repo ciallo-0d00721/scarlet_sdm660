@@ -1,0 +1,18 @@
+service vendor.gralloc-2-0 /vendor/bin/hw/vendor.qti.hardware.display.allocator-service
+    interface android.hardware.graphics.allocator@2.0::IAllocator default
+    class hal animation
+    user system
+    group graphics
+    capabilities SYS_NICE
+    onrestart restart surfaceflinger
+
+service wayne-boot-evidence /system/bin/sh /vendor/etc/wayne-trial-status.sh boot-completed
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "WAYNE_TRIAL_ANDROID_BOOT_COMPLETE sdk=${ro.build.version.sdk}"
+    start wayne-boot-evidence

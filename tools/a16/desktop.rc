@@ -1,0 +1,10 @@
+
+service wayne-desktop /system/bin/sh /vendor/etc/wayne-desktop.sh
+    user shell
+    group shell log readproc graphics input
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start wayne-desktop

@@ -1,0 +1,3 @@
+# Optional Wayne touchscreen bus providers. The controller is an external module.
+CONFIG_QCOM_BAM_DMA=m
+CONFIG_I2C_QUP=m

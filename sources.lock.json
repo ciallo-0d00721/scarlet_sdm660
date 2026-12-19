@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "target_android_minimum": 15,
+  "gki": {
+    "repository": "https://android.googlesource.com/kernel/common",
+    "ack_family": "android16-6.12",
+    "release_branch": "android16-6.12-2026-09",
+    "tag": "android16-6.12-2026-09_r13",
+    "date": "2026-11-04",
+    "source_commit": "f4cf7d51e6bea5a60615e88efed723bfab37af7c",
+    "build_id": "16826813",
+    "kernel_release": "6.12.92-android16-6-gf4cf7d51e6be-ab16826813-4k",
+    "page_size": 4096,
+    "kmi": "6.12-android16-6",
+    "build_manifest": {
+      "name": "manifest_16826813.xml",
+      "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/manifest_16826813.xml",
+      "sha256": "a673e8f66fb60701d90db1e46ab8e63468a764d59a42067f0ab88710ea160ff8"
+    },
+    "certified_boot_archive": {
+      "url": "https://dl.google.com/android/gki/gki-certified-boot-android16-6.12-2026-09_r13-gz.zip",
+      "sha256": "31c34a105fd474654aeb7c07efd1e67ff918931e6fb36ea0ef6602aae15f3554"
+    },
+    "boot_sha256": "766f862912cb823ba40694fdc873911961ef72d08fc8baacf6da4056abc04054",
+    "compressed_kernel_sha256": "d35818b5561f0c7889f43da2f0d1ec2fd646de244c1fcc94a076714d00dc52d2",
+    "image_sha256": "591099f5c5048bb84c5d3e102bee99f0857216db743d84e1ddaa7b6ef8c272fd",
+    "config_sha256": "e7c67fa3d89d23754315e101df0e032fc73f37e87bc806e1dbf4c5aa4c732d4b",
+    "clang": {
+      "release": "r536225",
+      "prebuilts_commit": "77c95e8253c2c82ffd4fee92c0ad9f5ac1e8ca04",
+      "version_prefix": "Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1"
+    },
+    "build_artifacts": {
+      "vmlinux": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/vmlinux",
+        "sha256": "2463936118009281cb145929e862c48ee8d2b824af1382c5ad041bab3b9dc57e"
+      },
+      "vmlinux.symvers": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/vmlinux.symvers",
+        "sha256": "d3457c86ef420280e387460df4afaa18a7cf10814e90793837830655110cf6a9"
+      },
+      "abi_symbollist.raw": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/abi_symbollist.raw",
+        "sha256": "3dd0603e16503c2203201f72f7792396f39c0ab433266d2e636e3563e334ae21"
+      },
+      "modules.builtin": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/modules.builtin",
+        "sha256": "e47edf1c941212c679d39aef289bb8570729da5a11ac3a68feb6320f4c25816e"
+      },
+      "system_dlkm_staging_archive.tar.gz": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/system_dlkm_staging_archive.tar.gz",
+        "sha256": "d08ed8d23bd5d1148825900e6dd24d181f77526e1d1016bf22633c0e700177ca"
+      },
+      "kernel_aarch64_ddk_headers_archive.tar.gz": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/kernel_aarch64_ddk_headers_archive.tar.gz",
+        "sha256": "99f817f46f126cf734961fd2e4cc632930c4dfb8df2f10b573773624e1f32650"
+      },
+      "kernel-headers.tar.gz": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/kernel-headers.tar.gz",
+        "sha256": "373fafd9a895134579886b8a5319524a1c89102733f0ec88766af25b13e6b197"
+      },
+      "System.map": {
+        "url": "https://ci.android.com/builds/submitted/16826813/kernel_aarch64/latest/raw/System.map",
+        "sha256": "32cb0468860a251cd56e5c1108a7592150f96575c6df8ab1a9e6016f5904d84e"
+      }
+    }
+  },
+  "kernelsu": {
+    "tag": "v3.3.1",
+    "release_url": "https://github.com/tiann/KernelSU/releases/tag/v3.3.1",
+    "mode": "official-LKM",
+    "android_app_root_verified": false,
+    "manager": {
+      "name": "KernelSU_v3.3.1_32680-release.apk",
+      "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.1/KernelSU_v3.3.1_32680-release.apk",
+      "sha256": "b4a059ace71de2fa65cc7f12b1c58d55fc23ab25e057ee4230ce779742abe450"
+    },
+    "module": {
+      "name": "lkm-aarch64-android16-6.12_kernelsu.ko",
+      "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.1/lkm-aarch64-android16-6.12_kernelsu.ko",
+      "sha256": "7e25d68419d08535d35e3630d9f0ff1a08e97a7026d36e878991eecb13554d9f"
+    },
+    "init": {
+      "name": "ksuinit-aarch64",
+      "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.1/ksuinit-aarch64",
+      "sha256": "365c66e5435a9ecdb3dbb23ceda2d9253568defeee3682af95220087094eff5d"
+    }
+  },
+  "android15_fixture": {
+    "build_id": "13151952",
+    "build": "BP1A.250405.005.C1",
+    "url": "https://dl.google.com/developers/android/vic/images/gsi/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip",
+    "zip_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7",
+    "system_bytes": 1899589632,
+    "system_sha256": "27321f9655530f014c884a690f49a53e6f3beeda71f4f27cbc141b17a8e86954"
+  },
+  "android15_qemu_security": {
+    "image": "AOSP ARM64 Android SDK API 35, revision 2",
+    "url": "https://dl.google.com/android/repository/sys-img/android/arm64-v8a-35_r02.zip",
+    "zip_bytes": 769099654,
+    "zip_sha256": "1e6ae4fca6449c07278a333311f0ef29c5101d1e3e18ba48fbe9bd2dc5006926",
+    "vendor_gpt_sha256": "43a41517c15237e7cefc58ec02012d531feb9aa825c731bcb23ed915485daeb8",
+    "vendor_partition_sha256": "18db155908e85dd933cf2097bf9fa06469a30741f7fc38cb9e9bbbc467cf11d2"
+  },
+  "android15_graphics": {
+    "mesa": {
+      "version": "24.3.4",
+      "url": "https://archive.mesa3d.org/mesa-24.3.4.tar.xz",
+      "sha256": "e641ae27191d387599219694560d221b7feaa91c900bcec46bf444218ed66025",
+      "gallium_driver": "softpipe"
+    },
+    "libdrm": {
+      "version": "2.4.124",
+      "url": "https://dri.freedesktop.org/libdrm/libdrm-2.4.124.tar.xz",
+      "sha256": "ac36293f61ca4aafaf4b16a2a7afff312aa4f5c37c9fbd797de9e3c0863ca379"
+    },
+    "ndk": {
+      "release": "r27d",
+      "revision": "27.3.13750724",
+      "url": "https://dl.google.com/android/repository/android-ndk-r27d-linux.zip",
+      "sha256": "601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9",
+      "target": "aarch64-linux-android35",
+      "secondary_target": "armv7a-linux-androideabi35"
+    },
+    "graphics_hidl_wrappers": {
+      "url": "https://dl.google.com/android/repository/sys-img/android/arm64-v8a-28_r02.zip",
+      "zip_sha1": "e209114dd0dfc2f4e0d328f5fd7367fec39ee1bd",
+      "extracted_sha256": {
+        "android.hardware.graphics.allocator@2.0-service": "1181c3743808e191e2768e53686ee0c34c39a3edd8939b1c306dfc155f264b0f",
+        "android.hardware.graphics.allocator@2.0-impl.so": "2d2a0d87c92cce2c025feb6e2411d5a2ba02ce1d9c5c3c8bf38ecc49edac1970",
+        "android.hardware.graphics.mapper@2.0-impl.so": "279ea355dd2db48926865ca1d614c531f62f7a05c2f6b6bbc949f04851f617c7"
+      }
+    }
+  },
+  "android16_fixture": {
+    "build": "BP4A.251205.006",
+    "sdk": 36,
+    "url": "https://dl.google.com/developers/android/baklava/images/gsi/aosp_arm64-exp-BP4A.251205.006-14401865-2171cf0e.zip",
+    "zip_sha256": "2171cf0ea849f8eaa399f4bad2165fab80b0fd9e98d37723a705dca6c41e49ea",
+    "system_bytes": 1889701888,
+    "system_sha256": "0249d7a73dde486ccd8cf906824fb7619c5364ae0b347a70e68d67ee7e9b9f35"
+  }
+}

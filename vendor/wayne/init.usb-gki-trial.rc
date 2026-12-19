@@ -1,0 +1,23 @@
+# Android 15 trial gadget. AOSP init.usb.configfs.rc handles the ADB lifecycle.
+on post-fs-data
+    mkdir /config/usb_gadget/g1 0770
+    mkdir /config/usb_gadget/g1/strings/0x409 0770
+    write /config/usb_gadget/g1/idVendor 0x18d1
+    write /config/usb_gadget/g1/idProduct 0x4ee7
+    write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
+    write /config/usb_gadget/g1/strings/0x409/manufacturer Xiaomi
+    write /config/usb_gadget/g1/strings/0x409/product "Wayne Android trial"
+    mkdir /config/usb_gadget/g1/configs/b.1 0770
+    mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770
+    mkdir /config/usb_gadget/g1/functions/ffs.adb
+    mkdir /dev/usb-ffs 0775 shell system
+    mkdir /dev/usb-ffs/adb 0770 shell system
+    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=1000,rmode=0770,fmode=0660
+    # ACK names the core after the USB node, independent of LK bootargs.
+    setprop sys.usb.controller a800000.usb
+    setprop sys.usb.configfs 1
+    setprop sys.usb.config adb
+    start adbd
+
+on load_persist_props_action
+    write /dev/kmsg "WAYNE_TRIAL_USB mode=${persist.sys.usb.config:-unset} config=${sys.usb.config:-unset} ffs=${sys.usb.ffs.ready:-unset}"
