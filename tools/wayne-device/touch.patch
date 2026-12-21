@@ -1,0 +1,78 @@
+--- a/vendor/wayne/input/nt36xxx.c
++++ b/vendor/wayne/input/nt36xxx.c
+@@ -243,6 +243,8 @@
+ 	struct regulator *vcc;
+ 	struct touchscreen_properties prop;
+ 	u8 max_fingers;
++	u8 recovery_streak;
++	u8 recovery_attempts;
+ 	u8 last_reset_state;			/* for transition-only logging */
+ 	unsigned int report_dumps;		/* raw report dumps, capped */
+ 	u32 event_buf_addr;			/* chosen by the id-byte scan */
+@@ -679,6 +681,30 @@
+ 		regulator_disable(ts->vcc);
+ }
+ 
++/* Called only by the threaded IRQ with IRQF_ONESHOT.  The resume
++ * path also restarts the firmware via the controller's reset command.
++ * Limit attempts to two per probe so a bad panel cannot loop resets.
++ */
++static void nt36xxx_recover_reports(struct nt36xxx_ts *ts)
++{
++	struct device *dev = &ts->client->dev;
++	int error;
++
++	if (ts->recovery_attempts >= 2 || ++ts->recovery_streak < 4)
++		return;
++
++	ts->recovery_streak = 0;
++	ts->recovery_attempts++;
++	/* INPUT_MT_DROP_UNUSED releases any contacts lost during reset. */
++	input_mt_sync_frame(ts->input);
++	input_sync(ts->input);
++	error = nt36xxx_bootloader_reset(ts);
++	if (!error)
++		error = nt36xxx_clear_fw_status(ts);
++	dev_warn(dev, "touch recovery attempt %u result %d\n",
++		 ts->recovery_attempts, error);
++}
++
+ static irqreturn_t nt36xxx_irq(int irq, void *dev_id)
+ {
+ 	struct nt36xxx_ts *ts = dev_id;
+@@ -697,6 +723,7 @@
+ 	ts->txbuf[0] = ts->event_buf_addr & 0xFF;
+ 	error = nt36xxx_set_page(ts, NT36XXX_FW_ADDRESS, ts->event_buf_addr);
+ 	if (error) {
++		ts->recovery_streak = 0;
+ 		dev_err_ratelimited(dev, "page select failed: %d\n", error);
+ 		return IRQ_HANDLED;
+ 	}
+@@ -704,6 +731,7 @@
+ 	error = nt36xxx_i2c_read(ts, NT36XXX_FW_ADDRESS, ts->txbuf,
+ 				 NT36XXX_REPORT_LEN);
+ 	if (error) {
++		ts->recovery_streak = 0;
+ 		dev_err_ratelimited(dev, "report read failed: %d\n", error);
+ 		return IRQ_HANDLED;
+ 	}
+@@ -714,9 +742,11 @@
+ 			break;
+ 	}
+ 	if (i == NT36XXX_REPORT_LEN) {
++		nt36xxx_recover_reports(ts);
+ 		dev_warn_ratelimited(dev, "firmware recovery pattern, dropped\n");
+ 		return IRQ_HANDLED;
+ 	}
++	ts->recovery_streak = 0;
+ 
+ 	for (i = 0; i < ts->max_fingers; i++) {
+ 		const u8 *p = &ts->txbuf[1 + NT36XXX_BYTES_PER_FINGER * i];
+@@ -1074,6 +1104,7 @@
+ 	error = nt36xxx_clear_fw_status(ts);
+ 	if (error)
+ 		return error;
++	ts->recovery_streak = 0;
+ 	enable_irq(ts->client->irq);
+ 	return 0;
+ }

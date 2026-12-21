@@ -1,0 +1,105 @@
+diff --git a/tools/wayne-early-probe.c b/tools/wayne-early-probe.c
+index 9db45528e20bdf970086d2398df0df6bc0cd5724..e9ea9398f410a16ad275975b46c4047644ec075d 100644
+--- a/tools/wayne-early-probe.c
++++ b/tools/wayne-early-probe.c
+@@ -124,8 +124,8 @@ static void wait_for_android_recovery(int proc)
+         sleep(restart_after);
+         return;
+     }
+-    for (int elapsed = 30; elapsed <= restart_after; elapsed += 30) {
+-        wake.tv_sec += 30;
++    for (int elapsed = 5; elapsed <= restart_after; elapsed += 5) {
++        wake.tv_sec += 5;
+         while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &wake, NULL) == EINTR)
+             continue;
+         if (proc >= 0)
+@@ -436,6 +436,51 @@ static bool map_volatile_persistent_block(void)
+     return mapped;
+ }
+ 
++static bool map_trial_metadata(void)
++{
++    int fd = open("/trial-metadata.ext4", O_RDWR | O_CLOEXEC | O_NOFOLLOW);
++    if (fd < 0)
++        return false;
++    struct stat st;
++    bool ok = !fstat(fd, &st) && S_ISREG(st.st_mode) &&
++              st.st_size == 32 * 1024 * 1024 && map_loop(12, fd, false);
++    close(fd);
++    if (ok)
++        report("WAYNE_TRIAL_METADATA_READY block=loop12 bytes=33554432");
++    return ok;
++}
++
++/* SPDX-License-Identifier: MIT */
++#include "native-drm.h"
++static void boot_bars(void)
++{
++    struct wayne_drm d;
++    mkdir("/dev/dri", 0755);
++    if (!node_from_sysfs("/sys/class/drm/card0/dev", "/dev/dri/card0", S_IFCHR)) {
++        report("WAYNE_BARS no_card errno=%d", errno);
++        return;
++    }
++    int rc = wayne_drm_open(&d);
++    if (rc) {
++        report("WAYNE_BARS open_rc=%d", rc);
++        return;
++    }
++    unsigned w = d.mode.hdisplay, h = d.mode.vdisplay;
++    const uint32_t colors[4] = {0xffc93040, 0xff27aa64, 0xff2863cf, 0xffcccccc};
++    for (unsigned frame = 0; frame < 3; ++frame) {
++        for (unsigned y = 0; y < h; ++y) {
++            uint32_t *row = (uint32_t *)((uint8_t *)d.map + y * (size_t)d.pitch);
++            for (unsigned x = 0; x < w; ++x)
++                row[x] = colors[(x * 4 / w + frame) % 4];
++        }
++        rc = wayne_drm_present(&d, NULL, w, h, w, 5);
++        report("WAYNE_BARS frame=%u size=%ux%u pitch=%u rc=%d", frame,w,h,d.pitch,rc);
++        if (rc) break;
++        sleep(1);
++    }
++    wayne_drm_close(&d);
++}
++
+ static void start_android(bool lab, bool lab_data)
+ {
+     const char *prefix = lab ? "vd" : "mmcblk";
+@@ -448,9 +493,9 @@ static void start_android(bool lab, bool lab_data)
+             sleep(1);
+     }
+     if (!mounted || (!lab && !protect_emmc()) ||
+-        !map_trial_file("/trial-images/.wayne-a15-test-16826813/system.img", 8, 1899589632) ||
+-        !map_trial_file("/trial-images/.wayne-a15-test-16826813/vendor.img", 9, 2147999744) ||
+-        !(lab_data ? map_lab_data() : map_volatile_data()) || !map_volatile_persistent_block()) {
++        !map_trial_file("/trial-images/.wayne-a16-km-16826813/system.img", 8, 1889701888) ||
++        !map_trial_file("/trial-images/.wayne-a16-swipe-16826813/vendor.img", 9, 2147999744) ||
++        !(lab_data ? map_lab_data() : map_volatile_data()) || !map_volatile_persistent_block() || !map_trial_metadata()) {
+         report("WAYNE_ANDROID_STORAGE_FAILED errno=%d", errno);
+         restart();
+     }
+@@ -540,13 +585,13 @@ int main(void)
+     bool phone = strstr(cmdline, "wayne.probe=phone") != NULL;
+     restart_to_bootloader = phone && android && !lab;
+     if (android) {
+-        restart_after = 450;
++        restart_after = 90;
+         const char *option = " wayne.recovery_seconds=";
+         const char *setting = strstr(cmdline, option);
+         if (setting != NULL) {
+             char *end;
+             long seconds = strtol(setting + strlen(option), &end, 10);
+-            if (seconds >= 450 && seconds <= 900 && seconds % 30 == 0 &&
++            if (seconds >= 60 && seconds <= 900 && seconds % 5 == 0 &&
+                 (*end == ' ' || *end == '\n' || *end == '\0'))
+                 restart_after = (int)seconds;
+         }
+@@ -576,6 +621,8 @@ int main(void)
+         report_thermal_zones();
+         report_usb_controllers();
+     }
++    if (android && (phone || lab))
++        boot_bars();
+     if (android)
+         start_android(lab, lab && strstr(cmdline, "wayne.lab_data=1") != NULL);
+     if (!phone) {

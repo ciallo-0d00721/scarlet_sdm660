@@ -1,5 +1,12 @@
 # Wayne / SDM660 GKI vendor port
 
+## Android 16 on Xiaomi Mi 6X
+
+The [temporary device trial](tools/wayne-device/README.md) reached Launcher3
+on physical Wayne hardware. Framework-injected input opened All Apps and Back
+returned to the desktop state. Visible panel output and physical touch remain
+unconfirmed. The trial used a reduced vendor and disposable Android data.
+
 ## Android 16 QEMU desktop test
 
 See the [Android 16 build and desktop test](tools/a16/README.md) for the SDK 36 fixture, boot fixes and UI evidence procedure. This source snapshot requires separately prepared local inputs. The VM uses software rendering and Android framework input. No physical device testing is implied.
