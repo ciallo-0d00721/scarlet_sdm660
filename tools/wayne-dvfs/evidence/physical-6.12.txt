@@ -1,0 +1,574 @@
+read6 transition37 bytes=49103
+<6>[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+<5>[    0.000000][    T0] Linux version 6.12.92-android16-6-gf4cf7d51e6be-ab16826813-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed Nov  4 11:20:06 UTC 2026
+<6>[    0.000000][    T0] KASLR enabled
+<6>[    0.000000][    T0] Machine model: Xiaomi Mi 6X
+<4>[    0.000000][    T0] KVM is not available. Ignoring kvm-arm.mode
+<6>[    0.000000][    T0] Enabling dynamic shadow call stack
+<6>[    0.000000][    T0] efi: UEFI not found.
+<4>[    0.000000][    T0] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000085600000..0x00000000856fffff (1024 KiB) nomap non-reusable wlan-msa-guard@85600000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000085700000..0x00000000857fffff (1024 KiB) nomap non-reusable wlan-msa-mem@85700000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000085800000..0x0000000085dfffff (6144 KiB) nomap non-reusable qhee-code@85800000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000085e00000..0x0000000085ffffff (2048 KiB) nomap non-reusable memory@85e00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086000000..0x00000000861fffff (2048 KiB) nomap non-reusable smem-mem@86000000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086200000..0x00000000894fffff (52224 KiB) nomap non-reusable memory@86200000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000008ac00000..0x00000000929fffff (129024 KiB) nomap non-reusable mpss@8ac00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000092a00000..0x00000000947fffff (30720 KiB) nomap non-reusable adsp@92a00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000094800000..0x00000000949fffff (2048 KiB) nomap non-reusable mba@94800000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000094a00000..0x0000000094ffffff (6144 KiB) nomap non-reusable tzbuffer@94a00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000009f800000..0x000000009fffffff (8192 KiB) nomap non-reusable venus@9f800000
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000f6000000..0x00000000f67fffff (8192 KiB) nomap non-reusable adsp-region@f6000000
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000f6800000..0x00000000f7bfffff (20480 KiB) nomap non-reusable qseecom-region@f6800000
+<6>[    0.000000][    T0] Reserved memory: created DMA memory pool at 0x00000000fed00000, size 10240 KiB
+<6>[    0.000000][    T0] OF: reserved mem: initialized node gpu@fed00000, compatible id shared-dma-pool
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000fed00000..0x00000000ff6fffff (10240 KiB) nomap non-reusable gpu@fed00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000009d400000..0x000000009f7fefff (36860 KiB) nomap non-reusable framebuffer@9d400000
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000a0000000..0x00000000a03fffff (4096 KiB) nomap non-reusable ramoops@a0000000
+<6>[    0.000000][    T0] Zone ranges:
+<6>[    0.000000][    T0]   DMA32    [mem 0x0000000080000000-0x00000000ffffffff]
+<6>[    0.000000][    T0]   Normal   [mem 0x0000000100000000-0x00000001fd8bffff]
+<6>[    0.000000][    T0] Movable zone start for each node
+<6>[    0.000000][    T0] Early memory node ranges
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000080000000-0x00000000855fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000085600000-0x00000000894fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000089500000-0x000000008abfffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x000000008ac00000-0x0000000094ffffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000095000000-0x000000009d3fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x000000009d400000-0x000000009f7fefff]
+<6>[    0.000000][    T0]   node   0: [mem 0x000000009f7ff000-0x000000009f7fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x000000009f800000-0x00000000a03fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000a0400000-0x00000000f5ffffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000f6000000-0x00000000f7bfffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000f7c00000-0x00000000fecfffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000fed00000-0x00000000ff6fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000ff700000-0x00000001fd8bffff]
+<6>[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000080000000-0x00000001fd8bffff]
+<6>[    0.000000][    T0] On node 0, zone Normal: 10048 pages in unavailable ranges
+<6>[    0.000000][    T0] cma: Reserved 16 MiB at 0x00000000fdc00000 on node -1
+<6>[    0.000000][    T0] psci: probing for conduit method from DT.
+<6>[    0.000000][    T0] psci: PSCIv1.0 detected in firmware.
+<6>[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+<6>[    0.000000][    T0] psci: MIGRATE_INFO_TYPE not supported.
+<6>[    0.000000][    T0] psci: SMC Calling Convention v1.0
+<6>[    0.000000][    T0] psci: OSI mode supported.
+<6>[    0.000000][    T0] psci: [Firmware Bug]: failed to set PC mode: -3
+<3>[    0.000000][    T0] 'bootconfig' found on command line, but no bootconfig found
+<6>[    0.000000][    T0] percpu: Embedded 81 pages/cpu s170328 r131072 d30376 u331776
+<7>[    0.000000][    T0] pcpu-alloc: s170328 r131072 d30376 u331776 alloc=81*4096
+<7>[    0.000000][    T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7
+<6>[    0.000000][    T0] Detected VIPT I-cache on CPU0
+<6>[    0.000000][    T0] CPU features: detected: GIC system register CPU interface
+<6>[    0.000000][    T0] CPU features: detected: Spectre-v4
+<6>[    0.000000][    T0] CPU features: kernel page table isolation forced ON by KASLR
+<6>[    0.000000][    T0] CPU features: detected: Kernel page table isolation (KPTI)
+<6>[    0.000000][    T0] CPU features: detected: ARM erratum 845719
+<6>[    0.000000][    T0] alternatives: applying boot alternatives
+<5>[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig rdinit=/init printk.devkmsg=on loglevel=7 panic=5 androidboot.hardware=qcom clk_ignore_unused pd_ignore_unused regulator_ignore_unused wayne.calibration=transition37 root=/dev/dm-0 dm="system none ro,0 1 android-verity /dev/mmcblk0p61" androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.veritymode=enforcing androidboot.bootdevice=c0c4000.sdhci androidboot.serialno=REDACTED androidboot.cpuid=REDACTED androidboot.baseband=sdm mdss_mdp.panel=1:dsi:0:qcom,mdss_dsi_nt36672_tianma_fhd_video:config0:1:none:cfg:single_dsi androidboot.fpsensor=fpc androidboot.secureboot=1 androidboot.hwc=CN androidboot.hwversion=2.1.0 androidboot.hwlevel=MP androidboot.hwdevice=wayne
+<6>[    0.000000][    T0] cgroup: Disabling pressure control group feature
+<5>[    0.000000][    T0] Unknown kernel command line parameters "dm=system none ro,0 1 android-verity /dev/mmcblk0p61", will be passed to user space.
+<6>[    0.000000][    T0] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+<6>[    0.000000][    T0] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+<6>[    0.000000][    T0] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+<6>[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 1562816
+<6>[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+<6>[    0.000000][    T0] stackdepot: disabled
+<6>[    0.000000][    T0] software IO TLB: area num 8.
+<6>[    0.000000][    T0] software IO TLB: mapped [mem 0x00000000f9c00000-0x00000000fdc00000] (64MB)
+<6>[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+<6>[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+<6>[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+<6>[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=8.
+<6>[    0.000000][    T0] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+<6>[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+<6>[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+<6>[    0.000000][    T0] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+<6>[    0.000000][    T0] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+<6>[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+<6>[    0.000000][    T0] GICv3: 608 SPIs implemented
+<6>[    0.000000][    T0] GICv3: 0 Extended SPIs implemented
+<6>[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+<6>[    0.000000][    T0] GICv3: GICv3 features: 16 PPIs
+<6>[    0.000000][    T0] GICv3: GICD_CTRL.DS=0, SCR_EL3.FIQ=1
+<6>[    0.000000][    T0] GICv3: CPU0: found redistributor 0 region 0:0x0000000017b00000
+<4>[    0.000000][    T0] ITS: No ITS available, not enabling LPIs
+<6>[    0.000000][    T0] rcu: 	Offload RCU callbacks from CPUs: 0-7.
+<6>[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+<6>[    0.000000][    T0] arch_timer: cp15 and mmio timer(s) running at 19.20MHz (virt/virt).
+<6>[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+<6>[    0.000001][    T0] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+<6>[    0.000466][    T0] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+<6>[    0.000776][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+<6>[    0.000787][    T0] pid_max: default: 32768 minimum: 301
+<6>[    0.003350][    T0] LSM: initializing lsm=capability,landlock,safesetid,selinux,bpf
+<6>[    0.004588][    T0] landlock: Up and running.
+<6>[    0.004601][    T0] SELinux:  Initializing.
+<6>[    0.010119][    T0] LSM support for eBPF active
+<6>[    0.010955][    T0] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+<6>[    0.010982][    T0] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+<6>[    0.016409][    T1] rcu: Hierarchical SRCU implementation.
+<6>[    0.016414][    T1] rcu: 	Max phase no-delay instances is 1000.
+<6>[    0.016951][    T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+<6>[    0.017630][    T1] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+<6>[    0.019554][    T1] EFI services will not be available.
+<6>[    0.020235][    T1] smp: Bringing up secondary CPUs ...
+<6>[    0.022262][    T0] Detected VIPT I-cache on CPU1
+<6>[    0.022334][    T0] GICv3: CPU1: found redistributor 1 region 0:0x0000000017b20000
+<6>[    0.022412][    T0] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+<6>[    0.024445][    T0] Detected VIPT I-cache on CPU2
+<6>[    0.024496][    T0] GICv3: CPU2: found redistributor 2 region 0:0x0000000017b40000
+<6>[    0.024556][    T0] CPU2: Booted secondary processor 0x0000000002 [0x51af8014]
+<6>[    0.026458][    T0] Detected VIPT I-cache on CPU3
+<6>[    0.026506][    T0] GICv3: CPU3: found redistributor 3 region 0:0x0000000017b60000
+<6>[    0.026563][    T0] CPU3: Booted secondary processor 0x0000000003 [0x51af8014]
+<6>[    0.029082][    T0] CPU features: detected: Spectre-v2
+<6>[    0.029115][    T0] CPU features: detected: Spectre-BHB
+<6>[    0.029157][    T0] Detected VIPT I-cache on CPU4
+<6>[    0.029418][    T0] GICv3: CPU4: found redistributor 100 region 0:0x0000000017b80000
+<6>[    0.029573][    T0] CPU4: Booted secondary processor 0x0000000100 [0x51af8002]
+<6>[    0.032056][    T0] Detected VIPT I-cache on CPU5
+<6>[    0.032137][    T0] GICv3: CPU5: found redistributor 101 region 0:0x0000000017ba0000
+<6>[    0.032205][    T0] CPU5: Booted secondary processor 0x0000000101 [0x51af8002]
+<6>[    0.034629][    T0] Detected VIPT I-cache on CPU6
+<6>[    0.034916][    T0] GICv3: CPU6: found redistributor 102 region 0:0x0000000017bc0000
+<6>[    0.035066][    T0] CPU6: Booted secondary processor 0x0000000102 [0x51af8002]
+<6>[    0.037561][    T0] Detected VIPT I-cache on CPU7
+<6>[    0.037656][    T0] GICv3: CPU7: found redistributor 103 region 0:0x0000000017be0000
+<6>[    0.037725][    T0] CPU7: Booted secondary processor 0x0000000103 [0x51af8002]
+<6>[    0.037886][    T1] smp: Brought up 1 node, 8 CPUs
+<6>[    0.037893][    T1] SMP: Total of 8 processors activated.
+<6>[    0.037896][    T1] CPU: All CPU(s) started at EL1
+<6>[    0.037925][    T1] CPU features: detected: 32-bit EL0 Support
+<6>[    0.037927][    T1] CPU features: detected: 32-bit EL1 Support
+<6>[    0.037931][    T1] CPU features: detected: CRC32 instructions
+<6>[    0.038006][    T1] alternatives: applying system-wide alternatives
+<6>[    0.039887][    T1] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+<6>[    0.040888][    T1] Memory: 5669648K/6251264K available (19648K kernel code, 2418K rwdata, 14772K rodata, 4736K init, 667K bss, 556120K reserved, 16384K cma-reserved)
+<6>[    0.059244][    T1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+<6>[    0.059290][    T1] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+<6>[    0.060289][    T1] 22160 pages in range for non-PLT usage
+<6>[    0.060294][    T1] 513680 pages in range for PLT usage
+<6>[    0.063525][    T1] pinctrl core: initialized pinctrl subsystem
+<6>[    0.070337][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+<6>[    0.073005][    T1] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+<6>[    0.073825][    T1] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+<6>[    0.075326][    T1] audit: initializing netlink subsys (disabled)
+<5>[    0.075531][   T80] audit: type=2000 audit(0.072:1): state=initialized audit_enabled=0 res=1
+<6>[    0.146807][    T1] thermal_sys: Registered thermal governor 'bang_bang'
+<6>[    0.146814][    T1] thermal_sys: Registered thermal governor 'step_wise'
+<6>[    0.146819][    T1] thermal_sys: Registered thermal governor 'user_space'
+<6>[    0.146823][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+<6>[    0.146909][    T1] cpuidle: using governor menu
+<6>[    0.147983][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+<6>[    0.148276][    T1] ASID allocator initialised with 32768 entries
+<6>[    0.150888][    T1] Serial: AMBA PL011 UART driver
+<6>[    0.153133][    T1] printk: legacy console [ramoops-1] enabled
+<6>[    0.154181][    T1] pstore: Registered ramoops as persistent store backend
+<6>[    0.154195][    T1] ramoops: using 0x400000@0xa0000000, ecc: 0
+<6>[    0.162512][    T1] /soc@0/interrupt-controller@17a00000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@17a00000
+<6>[    0.188998][    T1] iommu: Default domain type: Translated
+<6>[    0.189026][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+<5>[    0.195020][    T1] SCSI subsystem initialized
+<6>[    0.195231][    T1] usbcore: registered new interface driver usbfs
+<6>[    0.195292][    T1] usbcore: registered new interface driver hub
+<6>[    0.195356][    T1] usbcore: registered new device driver usb
+<6>[    0.195571][    T1] mc: Linux media interface: v0.10
+<6>[    0.195620][    T1] videodev: Linux video capture interface: v2.00
+<6>[    0.195730][    T1] EDAC MC: Ver: 3.0.0
+<6>[    0.196140][    T1] scmi_core: SCMI protocol bus registered
+<6>[    0.196479][    T1] Advanced Linux Sound Architecture Driver Initialized.
+<6>[    0.198570][    T1] clocksource: Switched to clocksource arch_sys_counter
+<5>[    0.203078][    T1] VFS: Disk quotas dquot_6.6.0
+<6>[    0.203386][    T1] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+<6>[    0.205863][    T1] NET: Registered PF_INET protocol family
+<6>[    0.206331][    T1] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+<6>[    0.217119][    T1] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+<6>[    0.217241][    T1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+<6>[    0.217902][    T1] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+<6>[    0.218753][    T1] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+<6>[    0.219963][    T1] TCP: Hash tables configured (established 65536 bind 65536)
+<6>[    0.220133][    T1] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+<6>[    0.220276][    T1] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+<6>[    0.221379][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+<6>[    0.221430][    T1] NET: Registered PF_XDP protocol family
+<6>[    0.221460][    T1] PCI: CLS 0 bytes, default 64
+<6>[    0.221896][   T88] Trying to unpack rootfs image as initramfs...
+<6>[    0.226913][    T1] kvm [1]: HYP mode not available
+<6>[    0.258777][   T88] Freeing initrd memory: 980K
+<5>[    0.357898][    T1] Initialise system trusted keyrings
+<6>[    0.358234][    T1] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+<6>[    0.374958][    T1] fuse: init (API version 7.41)
+<5>[    0.460213][    T1] Key type asymmetric registered
+<5>[    0.460235][    T1] Asymmetric key parser 'x509' registered
+<6>[    0.460529][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 240)
+<6>[    0.460577][    T1] io scheduler mq-deadline registered
+<6>[    0.460592][    T1] io scheduler kyber registered
+<6>[    0.461053][    T1] io scheduler bfq registered
+<6>[    0.466956][    T1] printk: legacy console [ttynull0] enabled
+<6>[    0.476969][    T1] brd: module loaded
+<6>[    0.490936][    T1] loop: module loaded
+<6>[    0.493435][    T1] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+<6>[    0.493456][    T1] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+<6>[    0.494935][    T1] tun: Universal TUN/TAP device driver, 1.6
+<6>[    0.495326][    T1] VFIO - User Level meta-driver version: 0.3
+<6>[    0.496372][    T1] usbcore: registered new interface driver uas
+<6>[    0.496432][    T1] usbcore: registered new interface driver usb-storage
+<6>[    0.496775][    T1] usbcore: registered new interface driver xpad
+<6>[    0.497001][    T1] gspca_main: v2.14.0 registered
+<6>[    0.497113][    T1] usbcore: registered new interface driver uvcvideo
+<6>[    0.497488][    T1] device-mapper: uevent: version 1.0.3
+<6>[    0.498217][    T1] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+<6>[    0.502683][    T1] sdhci: Secure Digital Host Controller Interface driver
+<6>[    0.502700][    T1] sdhci: Copyright(c) Pierre Ossman
+<6>[    0.502711][    T1] sdhci-pltfm: SDHCI platform and OF driver helper
+<6>[    0.503418][    T1] hid: raw HID events driver (C) Jiri Kosina
+<6>[    0.505164][    T1] usbcore: registered new interface driver usbhid
+<6>[    0.505181][    T1] usbhid: USB HID core driver
+<6>[    0.505270][    T1] ashmem: Using Rust implementation.
+<6>[    0.507601][    T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+<6>[    0.510155][    T1] usbcore: registered new interface driver snd-usb-audio
+<6>[    0.510679][    T1] GACT probability on
+<6>[    0.510715][    T1] Mirror/redirect action on
+<6>[    0.510746][    T1] netem: version 1.3
+<6>[    0.511057][    T1] u32 classifier
+<6>[    0.511068][    T1]     input device check on
+<6>[    0.511078][    T1]     Actions configured
+<6>[    0.515406][    T1] xt_time: kernel timezone is -0000
+<6>[    0.515605][    T1] ipip: IPv4 and MPLS over IPv4 tunneling driver
+<6>[    0.516223][    T1] gre: GRE over IPv4 demultiplexor driver
+<6>[    0.516238][    T1] ip_gre: GRE over IPv4 tunneling driver
+<6>[    0.517769][    T1] IPv4 over IPsec tunneling driver
+<6>[    0.518325][    T1] Initializing XFRM netlink socket
+<6>[    0.518361][    T1] IPsec XFRM device driver
+<6>[    0.519859][    T1] NET: Registered PF_INET6 protocol family
+<6>[    0.523533][    T1] Segment Routing with IPv6
+<6>[    0.523641][    T1] In-situ OAM (IOAM) with IPv6
+<6>[    0.524044][    T1] mip6: Mobile IPv6
+<6>[    0.525168][    T1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+<6>[    0.526501][    T1] ip6_gre: GRE over IPv6 tunneling driver
+<6>[    0.527155][    T1] NET: Registered PF_PACKET protocol family
+<6>[    0.527179][    T1] NET: Registered PF_KEY protocol family
+<6>[    0.527761][    T1] NET: Registered PF_VSOCK protocol family
+<6>[    0.542282][    T1] sched_proxy_exec: disabled
+<6>[    0.544192][    T1] registered taskstats version 1
+<5>[    0.544827][    T1] Loading compiled-in X.509 certificates
+<5>[    0.548955][    T1] Loaded X.509 cert 'Build time autogenerated kernel key: c0092ec60dfcc02fe11e78f2316a23f2c092ebd8'
+<6>[    0.568391][    T1] page_owner is disabled
+<5>[    0.568949][    T1] Key type .fscrypt registered
+<5>[    0.568981][    T1] Key type fscrypt-provisioning registered
+<4>[    0.626286][    T1] clk: Not disabling unused clocks
+<4>[    0.626317][    T1] PM: genpd: Not disabling unused power domains
+<6>[    0.626338][    T1] ALSA device list:
+<6>[    0.626353][    T1]   No soundcards found.
+<6>[    0.628734][    T1] Freeing unused kernel memory: 4736K
+<6>[    0.629234][    T1] Run /init as init process
+<7>[    0.629264][    T1]   with arguments:
+<7>[    0.629269][    T1]     /init
+<7>[    0.629274][    T1]   with environment:
+<7>[    0.629278][    T1]     HOME=/
+<7>[    0.629284][    T1]     TERM=linux
+<7>[    0.629288][    T1]     dm=system none ro,0 1 android-verity /dev/mmcblk0p61
+<14>[    0.631745][    T1] WAYNE37 start vm=0
+<14>[    0.634599][    T1] WAYNE37 module=qcom-wdt.ko rc=0 errno=0
+<14>[    0.636927][    T1] WAYNE37 module=qcom_tzmem.ko rc=0 errno=0
+<6>[    0.640537][    T1] qcom_scm: convention: smc arm 64
+<14>[    0.641317][    T1] WAYNE37 module=qcom-scm.ko rc=0 errno=0
+<14>[    0.643541][    T1] WAYNE37 module=qcom_hwspinlock.ko rc=0 errno=0
+<14>[    0.647392][    T1] WAYNE37 module=smem.ko rc=0 errno=0
+<14>[    0.650115][    T1] WAYNE37 module=socinfo.ko rc=0 errno=0
+<14>[    0.653039][    T1] WAYNE37 module=qcom-apcs-ipc-mailbox.ko rc=0 errno=0
+<14>[    0.657908][    T1] WAYNE37 module=qcom_glink.ko rc=0 errno=0
+<14>[    0.660406][    T1] WAYNE37 module=qcom_glink_rpm.ko rc=0 errno=0
+<14>[    0.665192][    T1] WAYNE37 module=rpm-proc.ko rc=0 errno=0
+<14>[    0.669194][    T1] WAYNE37 module=smd-rpm.ko rc=0 errno=0
+<14>[    0.671071][    T1] WAYNE37 module=icc-clk.ko rc=0 errno=0
+<14>[    0.676790][    T1] WAYNE37 module=clk-qcom.ko rc=0 errno=0
+<14>[    0.698420][    T1] WAYNE37 module=clk-smd-rpm.ko rc=0 errno=0
+<14>[    0.718690][    T1] WAYNE37 module=gcc-sdm660.ko rc=0 errno=0
+<14>[    0.722179][    T1] WAYNE37 module=pinctrl-msm.ko rc=0 errno=0
+<14>[    0.725727][    T1] WAYNE37 module=pinctrl-sdm660.ko rc=0 errno=0
+<6>[    0.728494][    T1] spmi_pmic_arb 800f000.spmi: PMIC arbiter version v3 (0x30000000)
+<14>[    0.729682][    T1] WAYNE37 module=spmi-pmic-arb.ko rc=0 errno=0
+<14>[    0.736487][    T1] WAYNE37 module=qcom-spmi-pmic.ko rc=0 errno=0
+<14>[    0.738668][    T1] WAYNE37 module=qcom-vadc-common.ko rc=0 errno=0
+<14>[    0.741560][    T1] WAYNE37 module=qcom-spmi-adc5.ko rc=0 errno=0
+<6>[    0.744512][   T83] bob: Bringing 0uV into 3300000-3300000uV
+<6>[    0.744589][   T78] s4: Bringing 0uV into 1805000-1805000uV
+<6>[    0.745055][   T83] s2: Bringing 0uV into 1050000-1050000uV
+<6>[    0.745324][   T83] l1: Bringing 0uV into 800000-800000uV
+<6>[    0.745473][   T78] l8: Bringing 0uV into 1800000-1800000uV
+<6>[    0.745600][   T83] l4: Bringing 0uV into 2944000-2944000uV
+<6>[    0.746116][   T83] l7: Bringing 0uV into 2700000-2700000uV
+<6>[    0.746192][   T78] l10: Bringing 0uV into 1800000-1800000uV
+<6>[    0.746836][   T78] l13: Bringing 0uV into 1780000-1780000uV
+<6>[    0.747282][   T78] l11: Bringing 0uV into 1800000-1800000uV
+<14>[    0.747798][    T1] WAYNE37 module=qcom_smd-regulator.ko rc=0 errno=0
+<14>[    0.759822][    T1] WAYNE37 module=rpmpd.ko rc=0 errno=0
+<14>[    0.763078][    T1] WAYNE37 module=icc-smd-rpm.ko rc=0 errno=0
+<14>[    0.784776][    T1] WAYNE37 module=qnoc-sdm660.ko rc=0 errno=0
+<14>[    0.788961][    T1] WAYNE37 module=nvmem_qfprom.ko rc=0 errno=0
+<14>[    0.791673][    T1] WAYNE37 module=qcom_ice.ko rc=0 errno=0
+<14>[    0.794727][    T1] WAYNE37 module=cqhci.ko rc=0 errno=0
+<6>[    0.840963][   T83] mmc1: SDHCI controller on c0c4000.mmc [c0c4000.mmc] using ADMA 64-bit
+<14>[    0.841318][    T1] WAYNE37 module=sdhci-msm.ko rc=0 errno=0
+<14>[    0.843420][    T1] WAYNE37 module=reboot-mode.ko rc=0 errno=0
+<14>[    0.846751][    T1] WAYNE37 module=qcom-pon.ko rc=0 errno=0
+<14>[    0.849567][    T1] WAYNE37 module=syscon-reboot-mode.ko rc=0 errno=0
+<14>[    0.858644][    T1] WAYNE37 module=qcom_tsens.ko rc=0 errno=0
+<4>[    0.859120][    T1] wayne_handoff: loading out-of-tree module taints kernel.
+<14>[    0.860777][    T1] WAYNE37 module=wayne-handoff.ko rc=0 errno=0
+<14>[    0.863633][    T1] WAYNE37 module=wayne-guarded-saw.ko rc=0 errno=0
+<14>[    0.866471][    T1] WAYNE37 module=wayne-guarded-cpr-common.ko rc=0 errno=0
+<14>[    0.872180][    T1] WAYNE37 module=wayne-guarded-cprh.ko rc=0 errno=0
+<6>[    0.878883][    T1] qcom-cprh 179c4000.power-controller: thread 1 initialized with 8 OPPs
+<6>[    0.882707][    T1] qcom-cprh 179c4000.power-controller: thread 0 initialized with 7 OPPs
+<6>[    0.894781][    T1] qcom-cpufreq-osm 179c1000.cpufreq: WAYNE32 OSM probe policies rc=0
+<14>[    0.895289][    T1] WAYNE37 module=wayne-guarded-osm.ko rc=0 errno=0
+<6>[    0.905080][  T103] mmc1: new high speed MMC card at address 0001
+<6>[    0.905550][  T103] mmcblk1: mmc1:0001 3V6CMB 116 GiB
+<6>[    0.909250][  T103]  mmcblk1: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 p60 p61 p62 p63 p64
+<6>[    0.911322][  T103] mmcblk1boot0: mmc1:0001 3V6CMB 4.00 MiB
+<6>[    0.912143][  T103] mmcblk1boot1: mmc1:0001 3V6CMB 4.00 MiB
+<6>[    0.912827][  T103] mmcblk1rpmb: mmc1:0001 3V6CMB 16.0 MiB, chardev (508:0)
+<14>[    3.895835][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/online value=[0-7
+<14>[    3.895835][    T1] ]
+<14>[    3.895887][    T1] WAYNE37 DIR .
+<14>[    3.895892][    T1] WAYNE37 DIR ..
+<14>[    3.895897][    T1] WAYNE37 DIR policy4
+<14>[    3.895901][    T1] WAYNE37 DIR policy0
+<14>[    3.895932][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/affected_cpus value=[0 1 2 3
+<14>[    3.895932][    T1] ]
+<14>[    3.895951][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/related_cpus value=[0 1 2 3
+<14>[    3.895951][    T1] ]
+<14>[    3.895981][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_governor value=[schedutil
+<14>[    3.895981][    T1] ]
+<14>[    3.895999][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_driver value=[qcom-cpufreq-osm]
+<14>[    3.896018][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq value=[300000
+<14>[    3.896018][    T1] ]
+<14>[    3.896033][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq value=[1843200
+<14>[    3.896033][    T1] ]
+<14>[    3.896051][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq value=[300000
+<14>[    3.896051][    T1] ]
+<14>[    3.896068][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors value=[conservative powersave performance schedutil
+<14>[    3.896068][    T1] ]
+<14>[    3.896086][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies value=[300000 633600 902400 1113600 1401600 1536000 1747200 1843200
+<14>[    3.896086][    T1] ]
+<14>[    3.896105][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/affected_cpus value=[4 5 6 7
+<14>[    3.896105][    T1] ]
+<14>[    3.896122][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/related_cpus value=[4 5 6 7
+<14>[    3.896122][    T1] ]
+<14>[    3.896138][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_governor value=[schedutil
+<14>[    3.896138][    T1] ]
+<14>[    3.896155][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_driver value=[qcom-cpufreq-osm]
+<14>[    3.896171][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq value=[300000
+<14>[    3.896171][    T1] ]
+<14>[    3.896188][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq value=[2208000
+<14>[    3.896188][    T1] ]
+<14>[    3.896204][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_cur_freq value=[2208000
+<14>[    3.896204][    T1] ]
+<14>[    3.896225][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_available_governors value=[conservative powersave performance schedutil
+<14>[    3.896225][    T1] ]
+<14>[    3.896242][    T1] WAYNE37 SYS path=/sys/devices/system/cpu/cpufreq/policy4/scaling_available_frequencies value=[300000 1113600 1401600 1747200 1958400 2150400 2208000
+<14>[    3.896242][    T1] ]
+<12>[    3.897958][  T135] BEGIN mode=PHYSICAL no_voltage_writes=1
+<12>[    3.898377][  T135] POLICY cpu=0 mask=0-3 governor=schedutil min=300000 max=1843200 entries=8
+<12>[    3.898681][  T135] POLICY cpu=4 mask=4-7 governor=schedutil min=300000 max=2208000 entries=7
+<12>[    3.898883][  T135] THERMAL phase=precheck sensor=thermal_zone2 type=cpuss1-thermal millideg=28700
+<12>[    3.899000][  T135] THERMAL phase=precheck sensor=thermal_zone0 type=aoss-thermal millideg=29000
+<12>[    3.899117][  T135] THERMAL phase=precheck sensor=thermal_zone7 type=pwr-cluster-thermal millideg=29000
+<12>[    3.899220][  T135] THERMAL phase=precheck sensor=thermal_zone5 type=cpu2-thermal millideg=29000
+<12>[    3.899357][  T135] THERMAL phase=precheck sensor=thermal_zone3 type=cpu0-thermal millideg=27000
+<12>[    3.899463][  T135] THERMAL phase=precheck sensor=thermal_zone1 type=cpuss0-thermal millideg=28000
+<12>[    3.899568][  T135] THERMAL phase=precheck sensor=thermal_zone8 type=gpu-thermal millideg=29900
+<12>[    3.899673][  T135] THERMAL phase=precheck sensor=thermal_zone6 type=cpu3-thermal millideg=29600
+<12>[    3.899777][  T135] THERMAL phase=precheck sensor=thermal_zone4 type=cpu1-thermal millideg=29300
+<12>[    3.899856][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_governor=schedutil rc=0
+<12>[    3.899960][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone2 type=cpuss1-thermal millideg=28700
+<12>[    3.900039][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone0 type=aoss-thermal millideg=29000
+<12>[    3.900117][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone7 type=pwr-cluster-thermal millideg=29000
+<12>[    3.900194][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone5 type=cpu2-thermal millideg=29000
+<12>[    3.900285][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone3 type=cpu0-thermal millideg=27000
+<12>[    3.900362][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone1 type=cpuss0-thermal millideg=28000
+<12>[    3.900439][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone8 type=gpu-thermal millideg=29900
+<12>[    3.900517][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone6 type=cpu3-thermal millideg=29600
+<12>[    3.900595][  T135] THERMAL phase=fixed-p0-0 sensor=thermal_zone4 type=cpu1-thermal millideg=29000
+<12>[    3.900767][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq=300000 rc=0
+<12>[    3.901012][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq=300000 rc=0
+<12>[    4.102057][  T135] PMU phase=fixed-p0-0 cpu=0 sample=0 target=300000 cycles=29974520 enabled_ns=99957605 running_ns=99957605 khz=299872
+<12>[    4.202263][  T135] PMU phase=fixed-p0-0 cpu=0 sample=1 target=300000 cycles=30006863 enabled_ns=100036355 running_ns=100036355 khz=299959
+<12>[    4.302438][  T135] PMU phase=fixed-p0-0 cpu=0 sample=2 target=300000 cycles=30005671 enabled_ns=100032760 running_ns=100032760 khz=299958
+<12>[    4.303098][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone2 type=cpuss1-thermal millideg=28700
+<12>[    4.303458][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone0 type=aoss-thermal millideg=28700
+<12>[    4.303809][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone7 type=pwr-cluster-thermal millideg=29000
+<12>[    4.304159][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone5 type=cpu2-thermal millideg=29000
+<12>[    4.304510][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone3 type=cpu0-thermal millideg=27000
+<12>[    4.304861][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone1 type=cpuss0-thermal millideg=28000
+<12>[    4.305213][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone8 type=gpu-thermal millideg=30600
+<12>[    4.305562][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone6 type=cpu3-thermal millideg=29900
+<12>[    4.305915][  T135] THERMAL phase=fixed-p0-1 sensor=thermal_zone4 type=cpu1-thermal millideg=29600
+<12>[    4.306626][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq=1401600 rc=0
+<12>[    4.307542][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq=1401600 rc=0
+<12>[    4.507874][  T135] PMU phase=fixed-p0-1 cpu=0 sample=0 target=1401600 cycles=140172022 enabled_ns=100011927 running_ns=100011927 khz=1401553
+<12>[    4.607911][  T135] PMU phase=fixed-p0-1 cpu=0 sample=1 target=1401600 cycles=140167637 enabled_ns=100008385 running_ns=100008385 khz=1401558
+<12>[    4.707961][  T135] PMU phase=fixed-p0-1 cpu=0 sample=2 target=1401600 cycles=140173362 enabled_ns=100012448 running_ns=100012448 khz=1401559
+<12>[    4.708115][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone2 type=cpuss1-thermal millideg=28700
+<12>[    4.708195][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone0 type=aoss-thermal millideg=29000
+<12>[    4.708288][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone7 type=pwr-cluster-thermal millideg=29300
+<12>[    4.708367][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone5 type=cpu2-thermal millideg=29000
+<12>[    4.708446][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone3 type=cpu0-thermal millideg=27700
+<12>[    4.708525][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone1 type=cpuss0-thermal millideg=28000
+<12>[    4.708605][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone8 type=gpu-thermal millideg=30300
+<12>[    4.708683][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone6 type=cpu3-thermal millideg=29900
+<12>[    4.708761][  T135] THERMAL phase=fixed-p0-2 sensor=thermal_zone4 type=cpu1-thermal millideg=29600
+<12>[    4.708909][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq=1747200 rc=0
+<12>[    4.709015][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq=1747200 rc=0
+<12>[    4.909079][  T135] PMU phase=fixed-p0-2 cpu=0 sample=0 target=1747200 cycles=174695491 enabled_ns=99990417 running_ns=99990417 khz=1747122
+<12>[    5.009107][  T135] PMU phase=fixed-p0-2 cpu=0 sample=1 target=1747200 cycles=174729096 enabled_ns=100007448 running_ns=100007448 khz=1747160
+<12>[    5.109133][  T135] PMU phase=fixed-p0-2 cpu=0 sample=2 target=1747200 cycles=174726189 enabled_ns=100005729 running_ns=100005729 khz=1747161
+<12>[    5.109277][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq=300000 rc=0
+<12>[    5.109357][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq=1843200 rc=0
+<12>[    5.109951][  T135] LOW_DUTY cpu=0 sample=0 khz=300000
+<12>[    5.210147][  T135] LOW_DUTY cpu=0 sample=1 khz=300000
+<12>[    5.310444][  T135] LOW_DUTY cpu=0 sample=2 khz=300000
+<12>[    5.410782][  T135] LOW_DUTY cpu=0 sample=3 khz=300000
+<12>[    5.511098][  T135] LOW_DUTY cpu=0 sample=4 khz=300000
+<12>[    5.611506][  T135] LOW_DUTY cpu=0 sample=5 khz=300000
+<12>[    5.711816][  T135] LOW_DUTY cpu=0 sample=6 khz=300000
+<12>[    5.812108][  T135] LOW_DUTY cpu=0 sample=7 khz=300000
+<12>[    5.912449][  T135] LOW_DUTY cpu=0 sample=8 khz=300000
+<12>[    6.012791][  T135] LOW_DUTY cpu=0 sample=9 khz=300000
+<12>[    6.113161][  T135] LOW_DUTY cpu=0 sample=10 khz=300000
+<12>[    6.213499][  T135] LOW_DUTY cpu=0 sample=11 khz=300000
+<12>[    6.313847][  T135] LOW_DUTY cpu=0 sample=12 khz=300000
+<12>[    6.414188][  T135] LOW_DUTY cpu=0 sample=13 khz=300000
+<12>[    6.514503][  T135] LOW_DUTY cpu=0 sample=14 khz=300000
+<12>[    6.614848][  T135] LOW_DUTY cpu=0 sample=15 khz=300000
+<12>[    6.715259][  T135] LOW_DUTY cpu=0 sample=16 khz=300000
+<12>[    6.815632][  T135] LOW_DUTY cpu=0 sample=17 khz=300000
+<12>[    6.915927][  T135] LOW_DUTY cpu=0 sample=18 khz=300000
+<12>[    7.016282][  T135] LOW_DUTY cpu=0 sample=19 khz=300000
+<12>[    7.400624][  T135] PMU phase=schedutil-load cpu=0 sample=0 target=0 cycles=177834059 enabled_ns=99969323 running_ns=99969323 khz=1778886
+<12>[    7.500663][  T135] PMU phase=schedutil-load cpu=0 sample=1 target=0 cycles=184335219 enabled_ns=100010678 running_ns=100010678 khz=1843155
+<12>[    7.600689][  T135] PMU phase=schedutil-load cpu=0 sample=2 target=0 cycles=184329991 enabled_ns=100007656 running_ns=100007656 khz=1843158
+<12>[    7.601050][  T135] THERMAL phase=after-load sensor=thermal_zone2 type=cpuss1-thermal millideg=29300
+<12>[    7.601092][  T135] THERMAL phase=after-load sensor=thermal_zone0 type=aoss-thermal millideg=29900
+<12>[    7.601127][  T135] THERMAL phase=after-load sensor=thermal_zone7 type=pwr-cluster-thermal millideg=30300
+<12>[    7.601163][  T135] THERMAL phase=after-load sensor=thermal_zone5 type=cpu2-thermal millideg=29900
+<12>[    7.601196][  T135] THERMAL phase=after-load sensor=thermal_zone3 type=cpu0-thermal millideg=28000
+<12>[    7.601228][  T135] THERMAL phase=after-load sensor=thermal_zone1 type=cpuss0-thermal millideg=28300
+<12>[    7.601262][  T135] THERMAL phase=after-load sensor=thermal_zone8 type=gpu-thermal millideg=30900
+<12>[    7.601296][  T135] THERMAL phase=after-load sensor=thermal_zone6 type=cpu3-thermal millideg=31600
+<12>[    7.601330][  T135] THERMAL phase=after-load sensor=thermal_zone4 type=cpu1-thermal millideg=30300
+<12>[    7.601340][  T135] SCHEDUTIL cpu=0 idle_sysfs_khz=300000 load_pmu_khz=1821733
+<12>[    7.601381][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_governor=schedutil rc=0
+<12>[    7.601428][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone2 type=cpuss1-thermal millideg=29300
+<12>[    7.601456][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone0 type=aoss-thermal millideg=29900
+<12>[    7.601484][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone7 type=pwr-cluster-thermal millideg=30600
+<12>[    7.601512][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone5 type=cpu2-thermal millideg=29900
+<12>[    7.601541][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone3 type=cpu0-thermal millideg=28000
+<12>[    7.601569][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone1 type=cpuss0-thermal millideg=28300
+<12>[    7.601596][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone8 type=gpu-thermal millideg=31600
+<12>[    7.601623][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone6 type=cpu3-thermal millideg=31600
+<12>[    7.601649][  T135] THERMAL phase=fixed-p4-0 sensor=thermal_zone4 type=cpu1-thermal millideg=30300
+<12>[    7.601715][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq=300000 rc=0
+<12>[    7.601826][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq=300000 rc=0
+<12>[    7.802338][  T135] PMU phase=fixed-p4-0 cpu=4 sample=0 target=300000 cycles=30016907 enabled_ns=100070313 running_ns=100070313 khz=299958
+<12>[    7.902470][  T135] PMU phase=fixed-p4-0 cpu=4 sample=1 target=300000 cycles=30005196 enabled_ns=100027240 running_ns=100027240 khz=299970
+<12>[    8.002589][  T135] PMU phase=fixed-p4-0 cpu=4 sample=2 target=300000 cycles=30005282 enabled_ns=100025469 running_ns=100025469 khz=299976
+<12>[    8.003195][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone2 type=cpuss1-thermal millideg=29300
+<12>[    8.003403][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone0 type=aoss-thermal millideg=29300
+<12>[    8.003592][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone7 type=pwr-cluster-thermal millideg=29600
+<12>[    8.003779][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone5 type=cpu2-thermal millideg=29300
+<12>[    8.003960][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone3 type=cpu0-thermal millideg=28000
+<12>[    8.004138][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone1 type=cpuss0-thermal millideg=28300
+<12>[    8.004314][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone8 type=gpu-thermal millideg=30300
+<12>[    8.004488][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone6 type=cpu3-thermal millideg=29900
+<12>[    8.004696][  T135] THERMAL phase=fixed-p4-1 sensor=thermal_zone4 type=cpu1-thermal millideg=29600
+<12>[    8.006113][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq=1747200 rc=0
+<12>[    8.006159][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq=1747200 rc=0
+<12>[    8.206227][  T135] PMU phase=fixed-p4-1 cpu=4 sample=0 target=1747200 cycles=174731169 enabled_ns=100008855 running_ns=100008855 khz=1747156
+<12>[    8.306256][  T135] PMU phase=fixed-p4-1 cpu=4 sample=1 target=1747200 cycles=174729129 enabled_ns=100006615 running_ns=100006615 khz=1747175
+<12>[    8.406283][  T135] PMU phase=fixed-p4-1 cpu=4 sample=2 target=1747200 cycles=174725257 enabled_ns=100004479 running_ns=100004479 khz=1747174
+<12>[    8.406465][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone2 type=cpuss1-thermal millideg=30300
+<12>[    8.406521][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone0 type=aoss-thermal millideg=32900
+<12>[    8.406587][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone7 type=pwr-cluster-thermal millideg=33800
+<12>[    8.406626][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone5 type=cpu2-thermal millideg=33500
+<12>[    8.406662][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone3 type=cpu0-thermal millideg=28000
+<12>[    8.406697][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone1 type=cpuss0-thermal millideg=28300
+<12>[    8.406734][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone8 type=gpu-thermal millideg=35400
+<12>[    8.406770][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone6 type=cpu3-thermal millideg=34100
+<12>[    8.406805][  T135] THERMAL phase=fixed-p4-2 sensor=thermal_zone4 type=cpu1-thermal millideg=34800
+<12>[    8.406877][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq=2150400 rc=0
+<12>[    8.406931][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq=2150400 rc=0
+<12>[    8.607003][  T135] PMU phase=fixed-p4-2 cpu=4 sample=0 target=2150400 cycles=215048100 enabled_ns=100005261 running_ns=100005261 khz=2150367
+<12>[    8.707023][  T135] PMU phase=fixed-p4-2 cpu=4 sample=1 target=2150400 cycles=215041963 enabled_ns=100002813 running_ns=100002813 khz=2150359
+<12>[    8.807047][  T135] PMU phase=fixed-p4-2 cpu=4 sample=2 target=2150400 cycles=215035253 enabled_ns=99999584 running_ns=99999584 khz=2150361
+<12>[    8.807203][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq=300000 rc=0
+<12>[    8.807238][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq=2208000 rc=0
+<12>[    8.808506][  T135] LOW_DUTY cpu=4 sample=0 khz=300000
+<12>[    8.908708][  T135] LOW_DUTY cpu=4 sample=1 khz=300000
+<12>[    9.009099][  T135] LOW_DUTY cpu=4 sample=2 khz=300000
+<12>[    9.109530][  T135] LOW_DUTY cpu=4 sample=3 khz=300000
+<12>[    9.209960][  T135] LOW_DUTY cpu=4 sample=4 khz=300000
+<12>[    9.310411][  T135] LOW_DUTY cpu=4 sample=5 khz=300000
+<12>[    9.411012][  T135] LOW_DUTY cpu=4 sample=6 khz=300000
+<12>[    9.511399][  T135] LOW_DUTY cpu=4 sample=7 khz=300000
+<12>[    9.611721][  T135] LOW_DUTY cpu=4 sample=8 khz=300000
+<12>[    9.712071][  T135] LOW_DUTY cpu=4 sample=9 khz=300000
+<12>[    9.812472][  T135] LOW_DUTY cpu=4 sample=10 khz=300000
+<12>[    9.912842][  T135] LOW_DUTY cpu=4 sample=11 khz=300000
+<12>[   10.013293][  T135] LOW_DUTY cpu=4 sample=12 khz=300000
+<12>[   10.113692][  T135] LOW_DUTY cpu=4 sample=13 khz=300000
+<12>[   10.214406][  T135] LOW_DUTY cpu=4 sample=14 khz=300000
+<12>[   10.314841][  T135] LOW_DUTY cpu=4 sample=15 khz=300000
+<12>[   10.415254][  T135] LOW_DUTY cpu=4 sample=16 khz=300000
+<12>[   10.515715][  T135] LOW_DUTY cpu=4 sample=17 khz=300000
+<12>[   10.616151][  T135] LOW_DUTY cpu=4 sample=18 khz=300000
+<12>[   10.716527][  T135] LOW_DUTY cpu=4 sample=19 khz=300000
+<4>[   10.979204][  T103] platform 1745000.interconnect: deferred probe pending: qnoc-sdm660: Failed to get clk 'iface'
+<4>[   10.979220][  T103] platform a800000.usb: deferred probe pending: dwc3: failed to initialize core
+<12>[   11.096299][  T135] PMU phase=schedutil-load cpu=4 sample=0 target=0 cycles=220807955 enabled_ns=100009271 running_ns=100009271 khz=2207874
+<12>[   11.196315][  T135] PMU phase=schedutil-load cpu=4 sample=1 target=0 cycles=220805959 enabled_ns=100003959 running_ns=100003959 khz=2207972
+<12>[   11.296333][  T135] PMU phase=schedutil-load cpu=4 sample=2 target=0 cycles=220814010 enabled_ns=100007344 running_ns=100007344 khz=2207977
+<12>[   11.296739][  T135] THERMAL phase=after-load sensor=thermal_zone2 type=cpuss1-thermal millideg=31600
+<12>[   11.296813][  T135] THERMAL phase=after-load sensor=thermal_zone0 type=aoss-thermal millideg=36100
+<12>[   11.296885][  T135] THERMAL phase=after-load sensor=thermal_zone7 type=pwr-cluster-thermal millideg=37700
+<12>[   11.296954][  T135] THERMAL phase=after-load sensor=thermal_zone5 type=cpu2-thermal millideg=37000
+<12>[   11.297025][  T135] THERMAL phase=after-load sensor=thermal_zone3 type=cpu0-thermal millideg=28300
+<12>[   11.297095][  T135] THERMAL phase=after-load sensor=thermal_zone1 type=cpuss0-thermal millideg=29000
+<12>[   11.297164][  T135] THERMAL phase=after-load sensor=thermal_zone8 type=gpu-thermal millideg=40300
+<12>[   11.297232][  T135] THERMAL phase=after-load sensor=thermal_zone6 type=cpu3-thermal millideg=36700
+<12>[   11.297301][  T135] THERMAL phase=after-load sensor=thermal_zone4 type=cpu1-thermal millideg=38700
+<12>[   11.297319][  T135] SCHEDUTIL cpu=4 idle_sysfs_khz=300000 load_pmu_khz=2207941
+<12>[   12.003219][  T135] MULTICORE workers=8 rc=0
+<12>[   12.003413][  T135] THERMAL phase=after-multicore sensor=thermal_zone2 type=cpuss1-thermal millideg=35800
+<12>[   12.003482][  T135] THERMAL phase=after-multicore sensor=thermal_zone0 type=aoss-thermal millideg=48700
+<12>[   12.003551][  T135] THERMAL phase=after-multicore sensor=thermal_zone7 type=pwr-cluster-thermal millideg=52800
+<12>[   12.003620][  T135] THERMAL phase=after-multicore sensor=thermal_zone5 type=cpu2-thermal millideg=49300
+<12>[   12.003689][  T135] THERMAL phase=after-multicore sensor=thermal_zone3 type=cpu0-thermal millideg=31200
+<12>[   12.003756][  T135] THERMAL phase=after-multicore sensor=thermal_zone1 type=cpuss0-thermal millideg=30600
+<12>[   12.003824][  T135] THERMAL phase=after-multicore sensor=thermal_zone8 type=gpu-thermal millideg=52800
+<12>[   12.003893][  T135] THERMAL phase=after-multicore sensor=thermal_zone6 type=cpu3-thermal millideg=53200
+<12>[   12.003960][  T135] THERMAL phase=after-multicore sensor=thermal_zone4 type=cpu1-thermal millideg=47400
+<12>[   12.004064][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq=300000 rc=0
+<12>[   12.004119][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq=1843200 rc=0
+<12>[   12.004174][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy0/scaling_governor=schedutil rc=0
+<12>[   12.004185][  T135] RESTORE policy0 limits=0 governor=0
+<12>[   12.004275][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq=300000 rc=0
+<12>[   12.004320][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq=2208000 rc=0
+<12>[   12.004369][  T135] WRITE /sys/devices/system/cpu/cpufreq/policy4/scaling_governor=schedutil rc=0
+<12>[   12.004379][  T135] RESTORE policy4 limits=0 governor=0
+<12>[   12.004395][  T135] RESULT mode=PHYSICAL rc=0 restored=1 stopped=0
+<14>[   12.004609][    T1] WAYNE37 ACCEPT status=0
+<6>[   12.013094][    T1] EXT4-fs (mmcblk1p60): mounted filesystem 59798e06-109b-4bbd-95d3-9f5153e8bf25 r/w with ordered data mode. Quota mode: none.
+WAYNE_THERMAL aoss-thermal 45800
+WAYNE_THERMAL cpuss0-thermal 30300
+WAYNE_THERMAL cpuss1-thermal 35800
+WAYNE_THERMAL cpu0-thermal 31200
+WAYNE_THERMAL cpu1-thermal 42500
+WAYNE_THERMAL cpu2-thermal 43200
+WAYNE_THERMAL cpu3-thermal 44800
+WAYNE_THERMAL pwr-cluster-thermal 45400
+WAYNE_THERMAL gpu-thermal 46400

@@ -1,0 +1,180 @@
+{
+  "physical_result": "PASS",
+  "kernel": "official GKI 6.12.92",
+  "pmu_windows": [
+    {
+      "phase": "fixed-p0-0",
+      "cpu": 0,
+      "sample": 0,
+      "target_khz": 300000,
+      "measured_khz": 299872
+    },
+    {
+      "phase": "fixed-p0-0",
+      "cpu": 0,
+      "sample": 1,
+      "target_khz": 300000,
+      "measured_khz": 299959
+    },
+    {
+      "phase": "fixed-p0-0",
+      "cpu": 0,
+      "sample": 2,
+      "target_khz": 300000,
+      "measured_khz": 299958
+    },
+    {
+      "phase": "fixed-p0-1",
+      "cpu": 0,
+      "sample": 0,
+      "target_khz": 1401600,
+      "measured_khz": 1401553
+    },
+    {
+      "phase": "fixed-p0-1",
+      "cpu": 0,
+      "sample": 1,
+      "target_khz": 1401600,
+      "measured_khz": 1401558
+    },
+    {
+      "phase": "fixed-p0-1",
+      "cpu": 0,
+      "sample": 2,
+      "target_khz": 1401600,
+      "measured_khz": 1401559
+    },
+    {
+      "phase": "fixed-p0-2",
+      "cpu": 0,
+      "sample": 0,
+      "target_khz": 1747200,
+      "measured_khz": 1747122
+    },
+    {
+      "phase": "fixed-p0-2",
+      "cpu": 0,
+      "sample": 1,
+      "target_khz": 1747200,
+      "measured_khz": 1747160
+    },
+    {
+      "phase": "fixed-p0-2",
+      "cpu": 0,
+      "sample": 2,
+      "target_khz": 1747200,
+      "measured_khz": 1747161
+    },
+    {
+      "phase": "schedutil-load",
+      "cpu": 0,
+      "sample": 0,
+      "target_khz": 0,
+      "measured_khz": 1778886
+    },
+    {
+      "phase": "schedutil-load",
+      "cpu": 0,
+      "sample": 1,
+      "target_khz": 0,
+      "measured_khz": 1843155
+    },
+    {
+      "phase": "schedutil-load",
+      "cpu": 0,
+      "sample": 2,
+      "target_khz": 0,
+      "measured_khz": 1843158
+    },
+    {
+      "phase": "fixed-p4-0",
+      "cpu": 4,
+      "sample": 0,
+      "target_khz": 300000,
+      "measured_khz": 299958
+    },
+    {
+      "phase": "fixed-p4-0",
+      "cpu": 4,
+      "sample": 1,
+      "target_khz": 300000,
+      "measured_khz": 299970
+    },
+    {
+      "phase": "fixed-p4-0",
+      "cpu": 4,
+      "sample": 2,
+      "target_khz": 300000,
+      "measured_khz": 299976
+    },
+    {
+      "phase": "fixed-p4-1",
+      "cpu": 4,
+      "sample": 0,
+      "target_khz": 1747200,
+      "measured_khz": 1747156
+    },
+    {
+      "phase": "fixed-p4-1",
+      "cpu": 4,
+      "sample": 1,
+      "target_khz": 1747200,
+      "measured_khz": 1747175
+    },
+    {
+      "phase": "fixed-p4-1",
+      "cpu": 4,
+      "sample": 2,
+      "target_khz": 1747200,
+      "measured_khz": 1747174
+    },
+    {
+      "phase": "fixed-p4-2",
+      "cpu": 4,
+      "sample": 0,
+      "target_khz": 2150400,
+      "measured_khz": 2150367
+    },
+    {
+      "phase": "fixed-p4-2",
+      "cpu": 4,
+      "sample": 1,
+      "target_khz": 2150400,
+      "measured_khz": 2150359
+    },
+    {
+      "phase": "fixed-p4-2",
+      "cpu": 4,
+      "sample": 2,
+      "target_khz": 2150400,
+      "measured_khz": 2150361
+    },
+    {
+      "phase": "schedutil-load",
+      "cpu": 4,
+      "sample": 0,
+      "target_khz": 0,
+      "measured_khz": 2207874
+    },
+    {
+      "phase": "schedutil-load",
+      "cpu": 4,
+      "sample": 1,
+      "target_khz": 0,
+      "measured_khz": 2207972
+    },
+    {
+      "phase": "schedutil-load",
+      "cpu": 4,
+      "sample": 2,
+      "target_khz": 0,
+      "measured_khz": 2207977
+    }
+  ],
+  "low_duty_request_khz": 300000,
+  "low_duty_is_independent_pmu": false,
+  "eight_workers": "PASS",
+  "max_recorded_temperature_millideg": 53200,
+  "restore": "PASS",
+  "remaining": "Android desktop integration, sustained and thermal-limit testing"
+}

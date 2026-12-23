@@ -1,0 +1,74 @@
+{
+  "inputs": {
+    "desktop22": "25bbcf79ffc6381b9b886030ab5820944d5be59f5bd47ebbaa56756330eb751c",
+    "upstream25_dt": "3ab8106f9071b7ae20f7bd284a6cbd287c60b74c3f9d17f4b116fba79615759a"
+  },
+  "kernel_Image_sha256": "591099f5c5048bb84c5d3e102bee99f0857216db743d84e1ddaa7b6ef8c272fd",
+  "compressed_kernel_sha256": "d35818b5561f0c7889f43da2f0d1ec2fd646de244c1fcc94a076714d00dc52d2",
+  "base_ramdisk_sha256": "197b0bd1e60dec691b1c5800bbcec37aa3cf040550b3e142428cfeb666657a3a",
+  "ramdisk_sha256": "7c958615ec7facc2e960a4959676a8e93d05b21aceef4459555c10751ae32aae",
+  "dtb_sha256": "fe7ba62397f1330f15affa02c1d3afb6e52f2c86d42df7230566d5cfd07300e4",
+  "dt_changes": [
+    {
+      "path": "/soc@0/cpufreq@179c1000",
+      "property": "assigned-clocks",
+      "removed_hex": "000000040000006b"
+    },
+    {
+      "path": "/soc@0/cpufreq@179c1000",
+      "property": "assigned-clock-rates",
+      "removed_hex": "11e1a300"
+    },
+    {
+      "path": "/soc@0/power-controller@179c4000",
+      "property": "assigned-clocks",
+      "removed_hex": "000000040000003b"
+    },
+    {
+      "path": "/soc@0/power-controller@179c4000",
+      "property": "assigned-clock-rates",
+      "removed_hex": "0124f800"
+    }
+  ],
+  "base_archives": 5,
+  "final_archives": 6,
+  "module_sha256": {
+    "wayne-handoff.ko": "1e25566f4491dd5d96d85ef0c6df04403f559155fc748263fd25a6ddcb3acfb1",
+    "wayne-guarded-saw.ko": "24c52333185d2bd9ea098b7b2ac9ce4cc4d48b3051da40814b65625df99e4dbb",
+    "wayne-guarded-cpr-common.ko": "e57ff6ddfed76942bd4ba4e085deb09c748ce82024266287bbfd806775f6e7ef",
+    "wayne-guarded-cprh.ko": "b735a927d617be0deb67d3798b246be7f2bad70f1d9b3ce1937077c2261dc074",
+    "wayne-guarded-osm.ko": "392ed822c7c65b0b3b2b39f86e27d4614116e8de239b9a0f7d7a66d49920fe94"
+  },
+  "module_dependencies": {
+    "wayne-handoff.ko": [],
+    "wayne-guarded-saw.ko": [
+      "wayne-handoff.ko"
+    ],
+    "wayne-guarded-cpr-common.ko": [],
+    "wayne-guarded-cprh.ko": [
+      "wayne-guarded-cpr-common.ko",
+      "wayne-handoff.ko",
+      "smem.ko"
+    ],
+    "wayne-guarded-osm.ko": [
+      "qcom-scm.ko",
+      "wayne-handoff.ko",
+      "wayne-guarded-cprh.ko"
+    ]
+  },
+  "images": {
+    "check": {
+      "sha256": "402b862329916cc0b708ae97e04a1cd162f65b5d9bad952e08f8e58d4b46be7b",
+      "bytes": 20197376,
+      "cmdline": "rdinit=/wayne-prepare printk.devkmsg=on loglevel=7 panic=5 androidboot.hardware=qcom wayne.android=1 wayne.probe=phone nokaslr clk_ignore_unused pd_ignore_unused regulator_ignore_unused androidboot.boot_devices=soc@0/c0c4000.mmc androidboot.configfs=true androidboot.usbcontroller=a800000.usb wayne.recovery_seconds=285"
+    },
+    "desktop": {
+      "sha256": "df317fab9a246d5c7cca0473264933e945bab288bb3fe4aa2295d3927cefd750",
+      "bytes": 20197376,
+      "cmdline": "rdinit=/wayne-prepare printk.devkmsg=on loglevel=7 panic=5 androidboot.hardware=qcom wayne.android=1 wayne.probe=phone nokaslr clk_ignore_unused pd_ignore_unused regulator_ignore_unused androidboot.boot_devices=soc@0/c0c4000.mmc androidboot.configfs=true androidboot.usbcontroller=a800000.usb wayne.desktop=1"
+    }
+  },
+  "android_image_physically_tested": false,
+  "drivers_physical_test": "transition37",
+  "real_dvfs_verified_in_minimal_boot": true
+}

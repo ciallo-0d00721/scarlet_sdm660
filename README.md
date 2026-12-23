@@ -1,5 +1,13 @@
 # Wayne / SDM660 GKI vendor port
 
+## Physical GKI 6.12 CPU frequency scaling
+
+The [DVFS bring-up](tools/wayne-dvfs/README.md) now exposes both physical
+CPU policies with schedutil. Independent PMU measurements confirm real
+300 MHz to approximately 1.84/2.21 GHz transitions, with eight-core load
+and setting restoration verified. Android desktop integration remains a
+separate acceptance item; this result does not establish GPU acceleration.
+
 ## Android 16 on Xiaomi Mi 6X
 
 The [temporary device trial](tools/wayne-device/README.md) reached Launcher3

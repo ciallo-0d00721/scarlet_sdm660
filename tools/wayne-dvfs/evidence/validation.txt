@@ -1,0 +1,31 @@
+Validated against official GKI 6.12.92, immutable Image SHA256
+591099f5c5048bb84c5d3e102bee99f0857216db743d84e1ddaa7b6ef8c272fd
+
+Release-source build completed with exit0.
+KMI CRC and allowlist closure:
+probe-test 5 imports
+wayne-guarded-cpr-common 28 imports
+wayne-guarded-cprh 55 imports
+wayne-guarded-osm 79 imports
+wayne-guarded-saw 27 imports
+wayne-handoff 13 imports
+
+Production transition guard: 176 checks, zero failures, UBSan/bounds.
+API fixtures: success, hot, bad-mask, missing-governor, single-policy;
+all expected exit statuses and original policy setting restoration passed.
+Exact packaged modules loaded in official-GKI QEMU, no unknown symbols,
+CRC mismatch, kernel warning/oops/panic. Qualcomm hardware absent in VM.
+Android QEMU: first/second stage, storage, input modules and vdc
+earlyBootEnded exit0 observed; no assertion of QEMU desktop interaction.
+
+Physical acceptance (transition37): 24 PMU delta windows, 40 low-duty
+sysfs frequency requests, two policies, schedutil, eight workers and
+restoration passed; maximum recorded temperature53.2C.
+Driver patch applied/reversed on an additional source copy; restored
+files matched inputs byte-for-byte. Final artifacts were retained.
+
+Android desktop38: two timed temporary boots returned normally.
+Fresh console collected in the second attempt, but persistent memory
+contained bit corruption, insufficient to establish desktop acceptance.
+Installed boot and recovery hashes remained identical before/after.
+No flash or userdata format in this phase.
